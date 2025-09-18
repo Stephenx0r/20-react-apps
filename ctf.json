@@ -1,0 +1,27 @@
+{
+  "name": "ByteQuest CTF",
+  "flagFormat": "FLAG{[A-Za-z0-9_\u002d]+}",
+  "challenges": [
+    {
+      "id": "web-sqli",
+      "name": "Baby SQL Injection",
+      "category": "web",
+      "difficulty": "easy",
+      "path": "challenges/web-sql-injection",
+      "flag": "FLAG{baby_sqli_basics}",
+      "service": {
+        "url": "http://localhost:8080/sqli/"
+      }
+    },
+    {
+      "id": "crypto-xor",
+      "name": "Repeating-key XOR",
+      "category": "crypto",
+      "difficulty": "easy",
+      "path": "challenges/crypto-xor",
+      "artifact": {
+        "ciphertext_hex": "3f0d1c11415657470e1159575e52531502164311747f7572101d16436d585a5a1c0b26415e525d5b1f0001454f"
+      }
+    }
+  ]
+}

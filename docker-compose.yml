@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: ctf-proxy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web-sqli
+
+  web-sqli:
+    build: ./challenges/web-sql-injection/challenge
+    container_name: ctf-web-sqli
+    environment:
+      - FLAG=FLAG{baby_sqli_basics}
+    expose:
+      - "5000"
+
+networks:
+  default:
+    name: ctfnet
